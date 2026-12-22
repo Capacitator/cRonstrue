@@ -688,6 +688,30 @@ describe("i18n", function () {
     });
   });
 
+  describe("hi", function () {
+    const cases: [string, string][] = [
+      ["* * * * *", "हर मिनट"],
+      ["*/5 15 * * MON-FRI", "हर 5 मिनट में, 03:00 PM और 03:59 PM के बीच, सोमवार से शुक्रवार तक"],
+      ["0 */2 * * *", "घंटे की शुरुआत में, हर 2 घंटे में"],
+      ["30 9 * * 1,3,5", "समय: 09:30 AM, केवल सोमवार, बुधवार, और शुक्रवार को"],
+      ["0 9 1,15 * *", "समय: 09:00 AM, महीने की 1 और 15 तारीख को"],
+      ["0 9 1-10 3-6 *", "समय: 09:00 AM, महीने की 1 से 10 तारीख तक, मार्च से जून तक"],
+      ["0 9 * * 1#2", "समय: 09:00 AM, महीने के दूसरे सोमवार को"],
+      ["0 9 * * 5L", "समय: 09:00 AM, महीने के आखिरी शुक्रवार को"],
+      ["0 9 L * *", "समय: 09:00 AM, महीने के आखिरी दिन"],
+      ["0 9 L-3 * *", "समय: 09:00 AM, महीने के आखिरी दिन से 3 दिन पहले"],
+      ["0 9 15W * *", "समय: 09:00 AM, महीने में 15 तारीख के निकटतम कार्यदिवस पर"],
+      ["0 9 15W-2 * *", "समय: 09:00 AM, महीने में 15 तारीख के निकटतम कार्यदिवस से 2 दिन पहले"],
+      ["0 9 1 * 1", "समय: 09:00 AM, महीने की 1 तारीख को, और सोमवार को"],
+      ["0 0 0 1 1 * 2027/2", "समय: 12:00 AM, महीने की 1 तारीख को, केवल जनवरी में, हर 2 साल में, 2027 से 9999 तक"],
+    ];
+    for (const [expression, expected] of cases) {
+      it(expression, function () {
+        assert.equal(cronstrue.toString(expression, { locale: "hi" }), expected);
+      });
+    }
+  });
+
   describe("he", function () {
     it("* * * * *", function () {
       assert.equal(cronstrue.toString(this.test?.title as string, { locale: "he" }), "כל דקה");
@@ -1385,6 +1409,7 @@ describe("i18n", function () {
       fi: "Suorita kerran, käynnistyksen yhteydessä",
       fr: "Exécuter une fois, au démarrage",
       he: "הרצה אחת, בעת ההפעלה",
+      hi: "सिस्टम शुरू होने पर एक बार",
       hr: "Pokreni jednom, pri pokretanju",
       hu: "Egyszer fut le, rendszerindításkor",
       id: "Jalankan sekali, saat mulai",
